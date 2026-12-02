@@ -51,6 +51,16 @@ class TTLCacheTests(unittest.TestCase):
         self.assertEqual(self.cache.purge_expired(), 0)
         self.assertEqual(self.cache.get("live"), "keep")
 
+    def test_key_can_be_reused_after_purge(self):
+        self.cache.set("build", "old", ttl_seconds=1)
+        self.now = 101.0
+        self.assertEqual(self.cache.purge_expired(), 1)
+
+        self.cache.set("build", "new", ttl_seconds=5)
+        self.assertEqual(self.cache.get("build"), "new")
+        self.now = 106.0
+        self.assertIsNone(self.cache.get("build"))
+
     def test_purge_honors_a_replacement_deadline(self):
         self.cache.set("build", "queued", ttl_seconds=1)
         self.cache.set("build", "passed", ttl_seconds=10)
