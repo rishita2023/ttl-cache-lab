@@ -29,3 +29,11 @@ class TTLCache:
             del self._entries[key]
             return None
         return entry.value
+
+    def purge_expired(self) -> int:
+        """Remove entries expired as of this call and return the count."""
+        now = self._clock()
+        expired = [key for key, entry in self._entries.items() if now >= entry.expires_at]
+        for key in expired:
+            del self._entries[key]
+        return len(expired)

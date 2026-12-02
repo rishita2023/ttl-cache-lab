@@ -12,6 +12,8 @@ assert cache.get("build:123") == "passed"
 
 The cache uses a monotonic clock and keeps its data in one process. Tests supply a clock so expiry can be checked without sleeping.
 
+Call `cache.purge_expired()` to reclaim keys that expired without another read. It scans the entries once and returns how many it removed. Callers choose when to pay the cost of that scan.
+
 Run the tests with Python 3.10 or later.
 
 ```sh
