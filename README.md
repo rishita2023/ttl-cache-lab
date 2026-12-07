@@ -1,6 +1,6 @@
 # TTL cache lab
 
-A small Python cache for exploring key expiration. Each write sets a lifetime in seconds. Reading an expired key returns `None` and removes the entry. Replacing a key resets its deadline.
+A small Python cache for exploring key expiration. Each write sets a lifetime in seconds. Reading an expired key returns `None` and removes the entry. Replacing a key resets its deadline. A zero or negative lifetime raises `ValueError` and preserves any previous value for that key.
 
 ```python
 from ttl_cache import TTLCache
