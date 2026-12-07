@@ -17,6 +17,13 @@ class TTLCacheTests(unittest.TestCase):
         self.now = 108.0
         self.assertIsNone(self.cache.get("long"))
 
+    def test_read_does_not_extend_the_expiry(self):
+        self.cache.set("build", "passed", ttl_seconds=10)
+        self.now = 109.0
+        self.assertEqual(self.cache.get("build"), "passed")
+        self.now = 110.0
+        self.assertIsNone(self.cache.get("build"))
+
     def test_expiry_at_deadline(self):
         self.cache.set("build", "passed", ttl_seconds=10)
         self.now = 109.5
