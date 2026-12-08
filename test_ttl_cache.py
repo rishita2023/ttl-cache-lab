@@ -42,6 +42,12 @@ class TTLCacheTests(unittest.TestCase):
     def test_unknown_key(self):
         self.assertIsNone(self.cache.get("unknown"))
 
+    def test_purging_twice_counts_each_expired_key_once(self):
+        self.cache.set("build", "done", ttl_seconds=2)
+        self.now = 102.0
+        self.assertEqual(self.cache.purge_expired(), 1)
+        self.assertEqual(self.cache.purge_expired(), 0)
+
     def test_purge_reclaims_expired_keys_without_a_read(self):
         self.cache.set("past", "old", ttl_seconds=1)
         self.cache.set("deadline", "old", ttl_seconds=5)
