@@ -39,6 +39,12 @@ class TTLCacheTests(unittest.TestCase):
             self.cache.set("build", "stale", ttl_seconds=0)
         self.assertEqual(self.cache.get("build"), "passed")
 
+    def test_purge_skips_a_key_already_evicted_by_get(self):
+        self.cache.set("build", "done", ttl_seconds=2)
+        self.now = 102.0
+        self.assertIsNone(self.cache.get("build"))
+        self.assertEqual(self.cache.purge_expired(), 0)
+
     def test_unknown_key(self):
         self.assertIsNone(self.cache.get("unknown"))
 
